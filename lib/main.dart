@@ -19,7 +19,11 @@ import 'package:shopping_app/services/location_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await LocationService.requestPermission();
+  try {
+    await LocationService.requestPermission();
+  } catch (_) {
+    // The shop remains usable if location permission is unavailable.
+  }
   runApp(const MyApp());
 }
 
